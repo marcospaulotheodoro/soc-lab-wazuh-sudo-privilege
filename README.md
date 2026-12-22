@@ -132,7 +132,6 @@ Da criação da conta até ela virar administradora foram **2 minutos e 19 segun
 - **O nível do alerta não conta a história toda.** O evento mais perigoso daqui não foi o de nível mais alto.
 - **A sequência vale mais que o alerta sozinho.** Criar conta é normal, dar sudo também pode ser. Os dois em pouco mais de 2 minutos já merecem uma olhada.
 - **O Wazuh mostra o que aconteceu, e o log ajuda a explicar.** Foi no `auth.log` que achei quem fez e de onde.
-- **Fuso horário confunde.** O painel mostra o horário de Brasília e o servidor grava em UTC. Sem converter, a linha do tempo não fecha.
 
 ## Recomendações de hardening
 
@@ -148,9 +147,3 @@ Da criação da conta até ela virar administradora foram **2 minutos e 19 segun
 | Persistence / Privilege Escalation | T1098.007 — Account Manipulation: Additional Local or Domain Groups | Entrada no grupo `sudo`, alerta 2947 |
 
 O Wazuh marcou o 2947 como T1136. Para a entrada no grupo, achei a T1098.007 mais certeira, por isso coloquei as duas.
-
-## Próximos passos
-
-- Criar uma **regra customizada** para aumentar o nível do alerta 2947 (ainda não fiz).
-- Testar uma regra que junte "conta criada" e "entrou no sudo" em um alerta só.
-- Próximo caso: vigiar uma pasta sensível com o monitoramento de arquivos (FIM) do Wazuh.
